@@ -58,6 +58,8 @@ Webhook получает JSON `{ name, contact, message, sentAt }` и долже
 
 **Vercel:** импортируйте репозиторий, задайте переменные окружения, нажмите Deploy.
 
+**Cloudflare Workers** (через [OpenNext](https://opennext.js.org/cloudflare); поддержка `proxy.ts` там экспериментальная). Импортируйте репозиторий в Workers & Pages, имя Worker — `rude-portfolio`, build command `npm run cf:build`, deploy command `npx wrangler deploy`. Переменные окружения задаются в Settings → Variables and Secrets.
+
 **Свой сервер:** `npm ci && npm run build && npm start` за reverse-proxy с HTTPS, который сам выставляет `X-Forwarded-For`. GitHub Pages не подходит: нужен Node.js-сервер.
 
 ## Фотографии

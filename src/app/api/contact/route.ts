@@ -49,7 +49,10 @@ export async function POST(request: NextRequest) {
   }
 
   // X-Forwarded-For достоверен только за доверенным прокси, поэтому есть и общий лимит.
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 64) || "unknown";
+  const ip =
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 64) ||
+    "unknown";
   for (const [key, limit] of [[`ip:${ip}`, 5], ["global", 60]] as const) {
     const result = rateLimit(key, limit, WINDOW_MS);
     if (!result.ok) return reply(429, { code: "rate_limited" }, { "Retry-After": String(result.retryAfter) });
