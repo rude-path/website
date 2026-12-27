@@ -19,6 +19,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
+      - run: npm run cf:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated
+          path: |
+            package-lock.json
+            public/images
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: |
           npm start &
