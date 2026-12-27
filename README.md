@@ -64,4 +64,4 @@ Webhook получает JSON `{ name, contact, message, sentAt }` и долже
 
 ## Фотографии
 
-Стоковые снимки с [Unsplash](https://unsplash.com/license) скачиваются в `public/images/demo` перед `npm run dev` и `npm run build` (список — в `scripts/fetch-images.mjs`). После первого запуска закоммитьте их вместе с `package-lock.json`. Они не показывают работы реального специалиста.
+Стоковые снимки с [Unsplash](https://unsplash.com/license) скачиваются в `public/images/demo` перед `npm run dev` и `npm run build` (список — в `scripts/fetch-images.mjs`). Они уже лежат в репозитории. Они не показывают работы реального специалиста.
