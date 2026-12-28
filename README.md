@@ -20,7 +20,7 @@ npm run dev        # http://localhost:3000
 
 | Переменная | Назначение |
 |---|---|
-| `SITE_URL` | Адрес сайта для canonical, sitemap и Open Graph |
+| `SITE_URL` | Адрес сайта для canonical, sitemap и Open Graph. По умолчанию `url` из `src/config/site.ts` |
 | `WHATSAPP_NUMBER` | Номер (только цифры, с кодом страны). Без него кнопки скрыты |
 | `CONTACT_WEBHOOK_URL` | HTTPS-адрес для заявок. Без него форма отвечает, что отправка не подключена |
 | `CONTACT_WEBHOOK_SECRET` | Необязательный Bearer-токен для webhook |

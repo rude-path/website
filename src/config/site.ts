@@ -1,6 +1,8 @@
 /** Единое место для имени, ссылок и навигации. Секреты и номера — в переменных окружения. */
 export const site = {
   name: "rude",
+  /** Адрес опубликованного сайта; переменная SITE_URL имеет приоритет. */
+  url: "https://mywebsite.thepathofrudeness.workers.dev",
   role: "Web Developer",
   title: "rude — Web Developer: лендинги и сайты-визитки",
   description:

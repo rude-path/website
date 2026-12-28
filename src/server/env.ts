@@ -1,14 +1,11 @@
 import "server-only";
+import { site } from "@/config/site";
 
 export function getSiteUrl(): string {
-  const raw =
-    process.env.SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-    "http://localhost:3000";
   try {
-    return new URL(raw).origin;
+    return new URL(process.env.SITE_URL || site.url).origin;
   } catch {
-    return "http://localhost:3000";
+    return site.url;
   }
 }
 
