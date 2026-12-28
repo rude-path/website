@@ -19,13 +19,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
-      - run: npm run cf:build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: generated
-          path: |
-            package-lock.json
-            public/images
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: |
           npm start &
@@ -37,3 +30,26 @@ jobs:
           name: screenshots
           path: report/shots
           if-no-files-found: ignore
+  workers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-fund
+      # То же, что делает Cloudflare Workers Builds с командой по умолчанию
+      - run: WORKERS_CI=1 npm run build
+      - run: test -f .open-next/worker.js
+      - name: Smoke test in the Workers runtime
+        run: |
+          npx wrangler dev --port 8787 > wrangler.log 2>&1 &
+          trap 'cat wrangler.log' EXIT
+          for i in $(seq 60); do curl -sf http://localhost:8787 >/dev/null && break; sleep 1; done
+          for path in / /projects/cosmetologist /sitemap.xml /robots.txt /icon.svg /opengraph-image /images/demo/hero.jpg "/_next/image?url=%2Fimages%2Fdemo%2Fhero.jpg&w=640&q=75"; do
+            curl -sS -o /dev/null -f -w "%{http_code} $path\n" "http://localhost:8787$path"
+          done
+          curl -sSD - -o /dev/null http://localhost:8787/ | grep -i "content-security-policy: .*nonce-"
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:8787/api/contact -H "Origin: http://localhost:8787" -H "Content-Type: application/json" -d '{"name":"Test","contact":"test@example.com","message":"Smoke test message","website":"","elapsedMs":5000}')
+          echo "contact: $code"; test "$code" = 503
