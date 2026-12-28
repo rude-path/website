@@ -27,3 +27,10 @@ export function getContactWebhook(): { url: string; secret?: string } | null {
     return null;
   }
 }
+
+/** Отправка заявок письмом через Resend. Оба значения задаются секретами на хостинге. */
+export function getEmailConfig(): { apiKey: string; to: string } | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.CONTACT_EMAIL?.trim();
+  return apiKey && to ? { apiKey, to } : null;
+}

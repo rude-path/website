@@ -22,6 +22,8 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `SITE_URL` | Адрес сайта для canonical, sitemap и Open Graph. По умолчанию `url` из `src/config/site.ts` |
 | `WHATSAPP_NUMBER` | Номер (только цифры, с кодом страны). По умолчанию `whatsappNumber` из `src/config/site.ts` |
+| `RESEND_API_KEY` | Секрет: API-ключ [Resend](https://resend.com) для отправки заявок на почту |
+| `CONTACT_EMAIL` | Секрет: куда слать заявки. Без своего домена в Resend — только адрес вашего аккаунта |
 | `CONTACT_WEBHOOK_URL` | HTTPS-адрес для заявок. Без него форма отвечает, что отправка не подключена |
 | `CONTACT_WEBHOOK_SECRET` | Необязательный Bearer-токен для webhook |
 
