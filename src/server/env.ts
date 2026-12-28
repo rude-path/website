@@ -11,7 +11,7 @@ export function getSiteUrl(): string {
 
 /** Ссылка wa.me или null, если номер не задан или задан неверно. */
 export function getWhatsAppUrl(message: string): string | null {
-  const digits = (process.env.WHATSAPP_NUMBER ?? "").replace(/[\s()+-]/g, "");
+  const digits = (process.env.WHATSAPP_NUMBER || site.whatsappNumber).replace(/[\s()+-]/g, "");
   if (!/^\d{8,15}$/.test(digits)) return null;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
